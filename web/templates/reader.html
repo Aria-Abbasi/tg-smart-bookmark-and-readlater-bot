@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · Read Later{% endblock %}
+{% block nav %}
+  <nav class="reader-actions" aria-label="Reader actions">
+    <div class="reader-search">
+      <label class="visually-hidden" for="find-input">Find in article</label>
+      <input id="find-input" type="search" placeholder="Find in article" autocomplete="off">
+      <button type="button" class="link-button" id="find-button">Find</button>
+    </div>
+    <button type="button" class="link-button" id="print-button">Print</button>
+    <button type="button" class="link-button" id="back-button">Back</button>
+  </nav>
+{% endblock %}
+{% block content %}
+<progress id="reading-progress" max="100" value="0" aria-label="Reading progress"></progress>
+<p id="find-status" class="status" role="status" aria-live="polite"></p>
+<article
+  class="reader"
+  id="article"
+  data-bookmark-id="{{ bookmark.id }}"
+  data-auth-mode="{{ auth_mode }}"
+  data-auth-token="{{ auth_token }}"
+>
+  <header class="article-header">
+    <p class="eyebrow">{{ site }}</p>
+    <h1>{{ title }}</h1>
+    <p class="meta">
+      {% if author %}By {{ author }} · {% endif %}
+      {% if published_date %}{{ published_date }} · {% endif %}
+      {{ reading_minutes }} min read · {{ word_count }} words
+    </p>
+    <ul class="tags" id="tag-chips" aria-label="Topics">
+      {% for tag in tags %}<li><span>#{{ tag }}</span><button type="button" class="tag-remove" data-tag="{{ tag }}" aria-label="Remove tag {{ tag }}">Remove</button></li>{% endfor %}
+    </ul>
+    <div class="tag-editor">
+      <label class="visually-hidden" for="tag-input">Add a tag</label>
+      <input id="tag-input" type="text" maxlength="24" placeholder="Add a tag" autocomplete="off">
+      <button type="button" id="tag-add" class="secondary-button">Add tag</button>
+    </div>
+    <p id="tag-status" class="status" role="status" aria-live="polite"></p>
+  </header>
+  <div class="article-body">
+    {{ content_html | safe }}
+  </div>
+</article>
+
+<section class="highlight-tools" aria-labelledby="highlight-heading">
+  <h2 id="highlight-heading">Save a highlight</h2>
+  <p>Select a passage in the article, then save it to this bookmark.</p>
+  <button type="button" id="highlight-button" class="primary-button">Highlight selection</button>
+  <p id="highlight-status" class="status" role="status" aria-live="polite"></p>
+</section>
+
+<section class="highlights" aria-labelledby="highlights-heading">
+  <h2 id="highlights-heading">Highlights</h2>
+  <ul id="highlight-list">
+    {% for highlight in highlights %}
+      <li class="highlight">
+        <blockquote>{{ highlight.quote }}</blockquote>
+        {% if highlight.note %}<p class="highlight-note">{{ highlight.note }}</p>{% endif %}
+        <p class="highlight-date">{{ highlight.created_at.strftime("%d %b %Y") }}</p>
+      </li>
+    {% else %}
+      <li class="empty-state" id="no-highlights">No highlights yet. Select text above to add the first one.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

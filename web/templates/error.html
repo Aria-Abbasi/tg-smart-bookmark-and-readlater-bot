@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · Read Later{% endblock %}
+{% block content %}
+<section class="landing error-page">
+  <p class="eyebrow">Status {{ status_code }}</p>
+  <h1>{{ title }}</h1>
+  <p class="lede">{{ message }}</p>
+  <p class="hint">Reader links are single-bookmark, signed, and expire after seven days by default. Return to Telegram and open the bookmark again for a fresh link.</p>
+</section>
+{% endblock %}

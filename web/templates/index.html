@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Read Later · Private article reader{% endblock %}
+{% block content %}
+<section class="landing">
+  <p class="eyebrow">Telegram read-later archive</p>
+  <h1>Your saved articles, without the noise.</h1>
+  <p class="lede">
+    Every link you share with the Telegram bot is archived as a readable snapshot:
+    advertisements, navigation, scripts, and trackers are removed, while the article
+    text, headings, code blocks, and images stay available.
+  </p>
+  <div class="feature-grid">
+    <article>
+      <h2>Reader links stay private</h2>
+      <p>Reading pages use signed, expiring links that are scoped to one bookmark and one Telegram account.</p>
+    </article>
+    <article>
+      <h2>Full-text search</h2>
+      <p>SQLite FTS5 indexes titles, sites, tags, excerpts, and the stored Markdown snapshot.</p>
+    </article>
+    <article>
+      <h2>Available offline</h2>
+      <p>The snapshot is stored locally, so the reader still works when the original article disappears.</p>
+    </article>
+  </div>
+  <p class="hint">
+    Open a reading link from Telegram, or query the JSON API with your dashboard token.
+    {% if not dashboard_enabled %}The JSON API is disabled until DASHBOARD_TOKEN is configured.{% endif %}
+  </p>
+</section>
+{% endblock %}
